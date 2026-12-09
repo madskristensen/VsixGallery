@@ -9,7 +9,8 @@ internal static class PackagePath
 
 	public static bool IsValidExtensionId([NotNullWhen(true)] string? id)
 	{
-		if (string.IsNullOrWhiteSpace(id) || id.Length > 200 || id is "." or "..")
+		// A leading dot is reserved for internal folders such as .trash, .staging and .rollback.
+		if (string.IsNullOrWhiteSpace(id) || id.Length > 200 || id.StartsWith('.'))
 		{
 			return false;
 		}

@@ -19,6 +19,10 @@ public class PackagePathTests
 	[InlineData("folder/name")]
 	[InlineData("folder\\name")]
 	[InlineData("name..suffix")]
+	[InlineData(".trash")]
+	[InlineData(".staging")]
+	[InlineData(".rollback")]
+	[InlineData(".hidden")]
 	public void IsValidExtensionId_RejectsUnsafeIds(string id)
 	{
 		Assert.False(PackagePath.IsValidExtensionId(id));

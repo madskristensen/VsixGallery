@@ -1,3 +1,7 @@
+[*]
+max-line-length = 30
+rulers = 100
+
 [*.cs]
 
 
