@@ -149,6 +149,37 @@ public class PackageHelperTests
 		Assert.Contains(package.Validation, finding => finding.Code == "icon.invalid-dimensions");
 	}
 
+	[Theory]
+	[InlineData(true)]
+	[InlineData(false)]
+	public async Task ProcessVsix_UsesContainedIconPathForUntrustedVersion(bool validIcon)
+	{
+		using TemporaryGallery gallery = new();
+		byte[] iconBytes = validIcon
+			? CreateSolidPng(new SKColor(20, 25, 35))
+			: [0x01, 0x02, 0x03];
+		byte[] vsix = TestVsix.Create(
+			"Traversal.Icon",
+			"../../../outside",
+			iconPath: "icon.png",
+			iconBytes: iconBytes);
+		using MemoryStream stream = new(vsix);
+		FormFile file = new(stream, 0, stream.Length, "file", "traversal-icon.vsix");
+
+		Package package = await gallery.Helper.ProcessVsix(
+			file,
+			string.Empty,
+			string.Empty,
+			string.Empty,
+			cancellationToken: CancellationToken.None);
+
+		string packageFolder = Path.Combine(gallery.Root, "Traversal.Icon");
+		Assert.StartsWith("/extensions/Traversal.Icon/icon-", package.Icon, StringComparison.Ordinal);
+		Assert.True(File.Exists(Path.Combine(packageFolder, Path.GetFileName(package.Icon))));
+		Assert.False(File.Exists(Path.Combine(gallery.Root, "outside.webp")));
+		Assert.False(File.Exists(Path.Combine(gallery.Root, "outside.png")));
+	}
+
 	[Fact]
 	public async Task ProcessVsix_ResolvesWindowsStyleManifestIconPath()
 	{

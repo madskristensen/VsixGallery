@@ -765,7 +765,10 @@ namespace VsixGallery
 			string? icon = VsixManifestParser.ResolveRelativeFile(tempFolder, package.Icon);
 			if (icon != null)
 			{
-				string? processedIcon = ProcessAndSaveIcon(icon, vsixFolder, package.Version!);
+				string iconName = $"icon-{Guid.NewGuid():N}";
+				string webpFileName = iconName + ".webp";
+				string webpPath = PackagePath.GetContainedPath(vsixFolder, webpFileName);
+				string? processedIcon = ProcessAndSaveIcon(icon, webpPath);
 				if (processedIcon != null)
 				{
 					package.Icon = processedIcon;
@@ -773,8 +776,10 @@ namespace VsixGallery
 				else
 				{
 					// Fallback: copy original if SkiaSharp processing fails.
-					File.Copy(icon, Path.Combine(vsixFolder, "icon-" + package.Version + ".png"), true);
-					package.Icon = "icon-" + package.Version + ".png";
+					string fallbackFileName = iconName + ".png";
+					string fallbackPath = PackagePath.GetContainedPath(vsixFolder, fallbackFileName);
+					File.Copy(icon, fallbackPath, true);
+					package.Icon = fallbackFileName;
 				}
 			}
 
@@ -811,7 +816,7 @@ namespace VsixGallery
 		// Resizes the icon to 135x135 (1.5× the 90px display size) and encodes it as
 		// lossless WebP so the image is sharp on 1.5× DPR screens without excessive
 		// overhead on 1× screens.
-		private static string? ProcessAndSaveIcon(string sourceIconPath, string vsixFolder, string version)
+		private static string? ProcessAndSaveIcon(string sourceIconPath, string destinationPath)
 		{
 			try
 			{
@@ -830,9 +835,8 @@ namespace VsixGallery
 				using SKData data = image.Encode(SKEncodedImageFormat.Webp, 80); // lossy q80 — smaller files, still visually good for icons
 				if (data == null) return null;
 
-				string fileName = $"icon-{version}.webp";
-				File.WriteAllBytes(Path.Combine(vsixFolder, fileName), data.ToArray());
-				return fileName;
+				File.WriteAllBytes(destinationPath, data.ToArray());
+				return Path.GetFileName(destinationPath);
 			}
 			catch
 			{
