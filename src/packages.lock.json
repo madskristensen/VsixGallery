@@ -10,12 +10,12 @@
       },
       "HtmlSanitizer": {
         "type": "Direct",
-        "requested": "[11.0.88, )",
-        "resolved": "11.0.88",
-        "contentHash": "xmXOPBWcmG73SWKHh6o+94cCAwhocx9omAsImYbnBS6g1zfuoEWWiOEKKf7GeRZNprUVlauZWUDVyBWf3DV3nQ==",
+        "requested": "[11.0.113, )",
+        "resolved": "11.0.113",
+        "contentHash": "qX5rHIm1HbFC2KWNwPIFQ6ZgWxKDBrXWgRw/Nxj4niSyAReamK/Mzkwg1khFNN2KVNxNGTSsf+hyzxeBvWK1SA==",
         "dependencies": {
-          "AngleSharp": "1.11.1",
-          "AngleSharp.Css": "1.6.0"
+          "AngleSharp": "1.11.4",
+          "AngleSharp.Css": "1.6.2"
         }
       },
       "Microsoft.AspNetCore.Mvc.Razor.RuntimeCompilation": {
@@ -47,11 +47,11 @@
       },
       "WebMarkupMin.AspNetCoreLatest": {
         "type": "Direct",
-        "requested": "[2.25.0, )",
-        "resolved": "2.25.0",
-        "contentHash": "UORkFUSnGHz0juAtgJNfFjVD3c4UZi2/b+6h2eVNqZkKHtsm/8xdWTno+gcjiwEFU4YEbaJiK/Q2j6S3CK9mqQ==",
+        "requested": "[2.25.1, )",
+        "resolved": "2.25.1",
+        "contentHash": "m4NwEUYbNBKz3Rv4xOuLndUGC+nY+0GIqCm/hkZCsWrydvkPOHOZqnqqAmzRC1ZI1xdOlH9Reu6zBkjhbFr8ug==",
         "dependencies": {
-          "WebMarkupMin.AspNet.Common": "2.25.0"
+          "WebMarkupMin.AspNet.Common": "2.25.1"
         }
       },
       "AdvancedStringBuilder": {
@@ -61,13 +61,13 @@
       },
       "AngleSharp": {
         "type": "Transitive",
-        "resolved": "1.11.1",
-        "contentHash": "BskcFc5NYE33WUoUQyL3xOimeaWRlkV7pSdEfgVal20l9qoS/L1dwDBxug9nGVzWk7FF68HPtHWD6XgjrK1x3w=="
+        "resolved": "1.11.4",
+        "contentHash": "LYU+UxlKjeKNflWAum3Of3gyhvv5hZW8oXftKZhMlriHQ++7iqBS9vJx3rCVfayJWSyXPc3TqJYT0x79zPdT1w=="
       },
       "AngleSharp.Css": {
         "type": "Transitive",
-        "resolved": "1.6.0",
-        "contentHash": "/pRwfOYGTSsKrRvoKWvATYQeEwW7gvREqzXQe/wYM2wm3Il4t2U2H9KNAyOIgxNlDbUKpAJUStlMcCDnpmGoZw==",
+        "resolved": "1.6.2",
+        "contentHash": "d1Yd7/G+S5wEI0PkvqXR3r8eX15HWsjpTauB9aKRA/OmkqxMd236Lc0W+pAMOhRZOtfvtggk9rjw3E0NAbElAQ==",
         "dependencies": {
           "AngleSharp": "[1.11.0, 2.0.0)"
         }
@@ -134,16 +134,16 @@
       },
       "WebMarkupMin.AspNet.Common": {
         "type": "Transitive",
-        "resolved": "2.25.0",
-        "contentHash": "fehMRZYA0OgLVLTs3sNmHUs0OtIEZJbaqVdh70lAzkmOkfnnW1gDSfbHFX0nNvK+Oqzdpeg4mvdDJwW8h+BIPw==",
+        "resolved": "2.25.1",
+        "contentHash": "SswcjB32cXIzDpgNhu2tSO3R40DneiodbacXZ2OEv8P3phNuVTe+LUtVgzh7UbsYdJblPVYsAgbF3StiJeorNQ==",
         "dependencies": {
-          "WebMarkupMin.Core": "2.25.0"
+          "WebMarkupMin.Core": "2.25.1"
         }
       },
       "WebMarkupMin.Core": {
         "type": "Transitive",
-        "resolved": "2.25.0",
-        "contentHash": "VZpo2YwHW0/it+cungywzEUS7UNrhh2na7NQPz5b78+IGmvDM7ltfhD/ybjbzTXMk9W26VHpDFHicE4a+X3BFw==",
+        "resolved": "2.25.1",
+        "contentHash": "mMVvPu0876392tfbiNLf8UobD50+IWt+hiHda4mbw1DRGIyy3ob+VXKwbQ13CAiSqXMlRFGtmCCDrHvz0/TsYQ==",
         "dependencies": {
           "AdvancedStringBuilder": "0.2.0"
         }
